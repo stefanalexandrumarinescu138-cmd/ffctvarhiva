@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arhiva TV Imperială // Expo-Intercom</title>
+    <style>
+        /* PALETĂ CYBER-FUTURIST IMPERIAL */
+        :root {
+            --obsidian: #07090e;
+            --bloc-inchis: #0e131f;
+            --bloc-hover: #141c2e;
+            --auriu: #f5b942;
+            --auriu-intunecat: #b5811c;
+            --cyan: #00f0ff;
+            --rosu-imperial: #ff2a4b;
+            --verde-neon: #00ff88;
+            --text-principal: #e6ecf5;
+            --text-secundar: #8c9bb5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--obsidian);
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: var(--text-principal);
+            font-family: 'Courier New', Consolas, monospace;
+            line-height: 1.6;
+        }
+
+        /* BARA DE NAVIGARE HUD */
+        header {
+            background: rgba(7, 9, 14, 0.96);
+            border-bottom: 3px solid var(--auriu);
+            box-shadow: 0 4px 20px rgba(245, 185, 66, 0.25);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: var(--auriu);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(245, 185, 66, 0.5);
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            border: 2px solid var(--cyan);
+            background: rgba(0, 240, 255, 0.05);
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            background: var(--cyan);
+            color: var(--obsidian);
+            box-shadow: 0 0 12px var(--cyan);
+        }
+
+        /* CONTAINER PRINCIPAL */
+        main {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* BANNER PRINCIPAL TV */
+        .hero-tv {
+            border: 2px solid var(--auriu);
+            border-left: 8px solid var(--cyan);
+            background: linear-gradient(135deg, rgba(14, 19, 31, 0.96), rgba(7, 9, 14, 0.98));
+            padding: 28px 30px;
+            margin-bottom: 40px;
+            box-shadow: 6px 6px 0px rgba(0, 240, 255, 0.25);
+        }
+
+        .hero-tv h1 {
+            color: var(--auriu);
+            font-size: 1.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero-tv p {
+            color: var(--text-secundar);
+            font-size: 0.95rem;
+        }
+
+        /* SECȚIUNI BLOC */
+        .sectiune {
+            margin-bottom: 60px;
+            border: 2px solid var(--auriu-intunecat);
+            background: rgba(14, 19, 31, 0.92);
+            padding: 28px;
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .titlu-sectiune {
+            color: var(--auriu);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 3px solid var(--cyan);
+            padding-bottom: 10px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bloc-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: var(--auriu);
+            border: 2px solid var(--cyan);
+            flex-shrink: 0;
+        }
+
+        /* FILTRE ARHIVĂ TV */
+        .filtre-tv {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .btn-filtru {
+            background: var(--obsidian);
+            color: var(--cyan);
+            border: 2px solid var(--cyan);
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-filtru:hover,
+        .btn-filtru.activ {
+            background: var(--auriu);
+            color: var(--obsidian);
+            border-color: var(--auriu);
+            box-shadow: 0 0 12px rgba(245, 185, 66, 0.5);
+        }
+
+        /* GRILĂ CARDURI VIDEO */
+        .grid-tv {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .card-video {
+            background: var(--obsidian);
+            border: 2px solid var(--cyan);
+            padding: 18px;
+            box-shadow: 4px 4px 0px var(--auriu-intunecat);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card-video:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--auriu);
+            box-shadow: 7px 7px 0px var(--cyan);
+        }
+
+        .video-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            margin-bottom: 10px;
+            border: 1px solid var(--auriu);
+            color: var(--auriu);
+            background: rgba(245, 185, 66, 0.1);
+            width: fit-content;
+        }
+
+        .video-badge.ffc {
+            border-color: var(--rosu-imperial);
+            color: var(--rosu-imperial);
+            background: rgba(255, 42, 75, 0.12);
+        }
+
+        .card-video h3 {
+            color: var(--text-principal);
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .video-meta {
+            font-size: 0.8rem;
+            color: var(--text-secundar);
+            margin-bottom: 16px;
+            border-top: 1px dashed rgba(140, 155, 181, 0.3);
+            padding-top: 10px;
+        }
+
+        .video-meta span {
+            color: var(--cyan);
+            font-weight: bold;
+        }
+
+        .btn-yt {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: var(--rosu-imperial);
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            padding: 10px 14px;
+            border: 2px solid var(--rosu-imperial);
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .btn-yt:hover {
+            background: transparent;
+            color: var(--rosu-imperial);
+            box-shadow: 0 0 12px rgba(255, 42, 75, 0.5);
+        }
+
+        /* TABELE & CARDURI GENERALE */
+        .grid-date {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .card-data {
+            background: var(--obsidian);
+            border: 2px solid var(--cyan);
+            padding: 18px;
+            box-shadow: 4px 4px 0px var(--auriu-intunecat);
+        }
+
+        .card-label {
+            color: var(--text-secundar);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .card-valoare {
+            color: var(--cyan);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .card-valoare.auriu {
+            color: var(--auriu);
+        }
+
+        .tabel-wrap {
+            overflow-x: auto;
+            border: 2px solid var(--cyan);
+            background: var(--obsidian);
+            box-shadow: 4px 4px 0px var(--auriu-intunecat);
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.86rem;
+        }
+
+        thead tr {
+            background: rgba(0, 240, 255, 0.12);
+            border-bottom: 3px solid var(--auriu);
+            color: var(--auriu);
+            text-transform: uppercase;
+        }
+
+        th, td {
+            padding: 11px 13px;
+            border-bottom: 1px solid rgba(140, 155, 181, 0.25);
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(20, 28, 46, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">[■] ARHIVA TV IMPERIALĂ</div>
+        <nav>
+            <a href="#arhiva-tv">Arhiva TV</a>
+            <a href="#date">Date</a>
+            <a href="#istoric">Istoric</a>
+            <a href="#razboaie">Războaie</a>
+            <a href="#lideri">Lideri</a>
+            <a href="#teren">Teren</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-tv">
+            <h1>[●] TRANSIMISIE ARHIVĂ // ȘTEFAN ALEXANDRU KAISER_CAESAR</h1>
+            <p>Portalul oficial de arhivare TV și date strategice ale Comunității Expo-Intercom (2021–2027). Selectează o înregistrare din grilă pentru redare directă pe YouTube.</p>
+        </div>
+
+        <!-- SECȚIUNEA 1: ARHIVA TV (LINK-URI YOUTUBE) -->
+        <section id="arhiva-tv" class="sectiune">
+            <h2 class="titlu-sectiune"><span class="bloc-icon"></span> Arhiva TV // Înregistrări FFC &amp; Minecraft</h2>
+
+            <div class="filtre-tv">
+                <button class="btn-filtru activ" onclick="filtreazaVideo('toate', this)">Toate (6)</button>
+                <button class="btn-filtru" onclick="filtreazaVideo('ffc', this)">Seria FFC (4)</button>
+                <button class="btn-filtru" onclick="filtreazaVideo('minecraft', this)">Minecraft (2)</button>
+            </div>
+
+            <div class="grid-tv" id="lista-video">
+                <!-- VIDEO 1 -->
+                <div class="card-video" data-categorie="ffc">
+                    <div>
+                        <span class="video-badge ffc">FFC // EPISOD LUNG</span>
+                        <h3>The Rebuilding of FFC Server has begun</h3>
+                        <div class="video-meta">
+                            Durată: <span>39:30</span><br>
+                            Publicat: <span>22 nov 2026</span><br>
+                            Canal: <span>Ștefan Alexandru Kaiser_Caesar</span>
+                        </div>
+                    </div>
+                    <a class="btn-yt" href="http://www.youtube.com/watch?v=A1lVtkZjDy4" target="_blank">▶ Vizionează pe YouTube</a>
+                </div>
+
+                <!-- VIDEO 2 -->
+                <div class="card-video" data-categorie="ffc">
+                    <div>
+                        <span class="video-badge ffc">FFC // TUR SERVER</span>
+                        <h3>FFC Minecraft server tour part 2</h3>
+                        <div class="video-meta">
+                            Durată: <span>10:46</span><br>
+                            Publicat: <span>15 iul 2024</span><br>
+                            Canal: <span>Ștefan Alexandru Kaiser_Caesar</span>
+                        </div>
+                    </div>
+                    <a class="btn-yt" href="http://www.youtube.com/watch?v=GI11ZXIomsI" target="_blank">▶ Vizionează pe YouTube</a>
+                </div>
+
+                <!-- VIDEO 3 -->
+                <div class="card-video" data-categorie="ffc">
+                    <div>
+                        <span class="video-badge ffc">FFC // TUR SERVER</span>
+                        <h3>FFC Minecraft server tour part 1</h3>
+                        <div class="video-meta">
+                            Durată: <span>09:01</span><br>
+                            Publicat: <span>15 iul 2024</span><br>
+                            Canal: <span>Ștefan Alexandru Kaiser_Caesar</span>
+                        </div>
+                    </div>
+                    <a class="btn-yt" href="http://www.youtube.com/watch?v=Beb7X10mZsQ" target="_blank">▶ Vizionează pe YouTube</a>
+                </div>
+
+                <!-- VIDEO 4 -->
+                <div class="card-video" data-categorie="ffc">
+                    <div>
+                        <span class="video-badge ffc">FFC // MEMORIAL</span>
+                        <h3>Building a Sword Monument-FFC memorial</h3>
+                        <div class="video-meta">
+                            Durată: <span>04:20</span><br>
+                            Publicat: <span>15 mai 2026</span><br>
+                            Canal: <span>Ștefan Alexandru Kaiser_Caesar</span>
+                        </div>
+                    </div>
+                    <a class="btn-yt" href="http://www.youtube.com/watch?v=PsT62xvsI-o" target="_blank">▶ Vizionează pe YouTube</a>
+                </div>
+
+                <!-- VIDEO 5 -->
+                <div class="card-video" data-categorie="minecraft">
+                    <div>
+                        <span class="video-badge">MINECRAFT // SURVIVAL</span>
+                        <h3>Supraviețuiesc 1 zi pe Minecraft Survival</h3>
+                        <div class="video-meta">
+                            Durată: <span>01:36</span><br>
+                            Publicat: <span>25 mai 2025</span><br>
+                            Canal: <span>Ștefan Alexandru Kaiser_Caesar</span>
+                        </div>
+                    </div>
+                    <a class="btn-yt" href="http://www.youtube.com/watch?v=kEs0H3GXpBQ" target="_blank">▶ Vizionează pe YouTube</a>
+                </div>
+
+                <!-- VIDEO 6 -->
+                <div class="card-video" data-categorie="minecraft">
+                    <div>
+                        <span class="video-badge">MINECRAFT // BUILD</span>
+                        <h3>Port Minecraft (Minecraft Harbour)</h3>
+                        <div class="video-meta">
+                            Durată: <span>01:28</span><br>
+                            Publicat: <span>05 apr 2026</span><br>
+                            Canal: <span>Ștefan Alexandru Kaiser_Caesar</span>
+                        </div>
+                    </div>
+                    <a class="btn-yt" href="http://www.youtube.com/watch?v=hGvjUiTczC8" target="_blank">▶ Vizionează pe YouTube</a>
+                </div>
+            </div>
+        </section>
+		<!-- SECȚIUNEA 2: DATE ECONOMICE & STRATEGICE -->
+        <section id="date" class="sectiune">
+            <h2 class="titlu-sectiune"><span class="bloc-icon"></span> Date Economice // Bugete &amp; Totaluri</h2>
+
+            <div class="grid-date">
+                <div class="card-data">
+                    <div class="card-label">Entități Înregistrate</div>
+                    <div class="card-valoare auriu">13</div>
+                    <div style="font-size: 0.78rem; color: var(--text-secundar); margin-top: 6px;">Națiuni și comunități active / istorice</div>
+                </div>
+                <div class="card-data">
+                    <div class="card-label">Perioadă Arhivă</div>
+                    <div class="card-valoare">2021 - 2027</div>
+                    <div style="font-size: 0.78rem; color: var(--text-secundar); margin-top: 6px;">Evoluție economică &amp; strategică</div>
+                </div>
+                <div class="card-data">
+                    <div class="card-label">Monedă Oficială</div>
+                    <div class="card-valoare auriu">ROBUX</div>
+                    <div style="font-size: 0.78rem; color: var(--text-secundar); margin-top: 6px;">Administrată prin sistemul BOCEI</div>
+                </div>
+                <div class="card-data">
+                    <div class="card-label">GDP Estimat 2027</div>
+                    <div class="card-valoare" style="color: var(--verde-neon);">6.000.000</div>
+                    <div style="font-size: 0.78rem; color: var(--text-secundar); margin-top: 6px;">Proiecție economică Expo-Intercom</div>
+                </div>
+            </div>
+
+            <h3 style="color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 12px; font-size: 1rem;">[■] Bugete Națiuni &amp; Comunități (2022 - 2025)</h3>
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Națiune / Comunitate</th>
+                            <th>2022</th>
+                            <th>2023</th>
+                            <th>2024</th>
+                            <th>2025</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Comintern</td><td>12.000 Robux</td><td>14.000 Robux</td><td>16.000 Robux</td><td style="color: var(--auriu); font-weight: bold;">22.000 Robux</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Comunitatea Expo-Intercom</td><td>5 Robux</td><td>500 Robux</td><td>3.000 Robux</td><td style="color: var(--auriu); font-weight: bold;">8.000 Robux</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">România</td><td>1.200 Robux</td><td>2.200 Robux</td><td>5.800 Robux</td><td style="color: var(--auriu); font-weight: bold;">6.000 Robux</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Șoimii Negri</td><td>6.000 Robux</td><td>5.700 Robux</td><td>2.100 Robux</td><td style="color: var(--auriu); font-weight: bold;">300 Robux</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">GHG</td><td>4.000 Robux</td><td>3.000 Robux</td><td>2.700 Robux</td><td style="color: var(--text-secundar);">—</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Krimbox</td><td>50 Robux</td><td>28 Robux</td><td>17 Robux</td><td style="color: var(--auriu); font-weight: bold;">6 Robux</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Ordinul Kiwi</td><td>10.000 Robux</td><td>1.200 Robux</td><td style="color: var(--text-secundar);">—</td><td style="color: var(--text-secundar);">—</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">RPMC</td><td style="color: var(--text-secundar);">—</td><td style="color: var(--text-secundar);">—</td><td>11.000 Robux</td><td style="color: var(--text-secundar);">—</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">RIE</td><td>130 Robux</td><td>200 Robux</td><td>1.100 Robux</td><td style="color: var(--auriu); font-weight: bold;">2.200 Robux</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Dictators</td><td>100 Robux</td><td>300 Robux</td><td style="color: var(--text-secundar);">—</td><td style="color: var(--text-secundar);">—</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">MCC / FFC</td><td>22.000 Robux</td><td>23.000 Robux</td><td style="color: var(--text-secundar);">—</td><td style="color: var(--text-secundar);">—</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Snowy Rose</td><td>2.000 Robux</td><td>2.200 Robux</td><td>2.100 Robux</td><td style="color: var(--text-secundar);">—</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Republica Franceză</td><td>10.000 Robux</td><td>20.000 Robux</td><td>35.000 Robux</td><td style="color: var(--auriu); font-weight: bold;">40.000 Robux</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 12px; font-size: 1rem;">[■] Prețul Reconstrucției (2022 - 2025)</h3>
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Facțiune</th>
+                            <th>2022</th>
+                            <th>2023</th>
+                            <th>2024</th>
+                            <th>2025</th>
+                            <th>Total</th>
+                            <th style="text-align: center;">Loc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Șoimii Negri</td><td>2.000</td><td>12.000</td><td>125.000</td><td>200.000</td><td style="color: var(--auriu); font-weight: bold;">339.000 Robux</td><td style="text-align: center; color: var(--auriu); font-weight: bold;">1</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">România / Expo-Intercom</td><td>120.000</td><td>80.000</td><td>30.000</td><td>100.000</td><td style="color: var(--auriu); font-weight: bold;">330.000 Robux</td><td style="text-align: center; font-weight: bold;">2</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">RIE</td><td>60.000</td><td>80.000</td><td>34.000</td><td>6.000</td><td style="color: var(--auriu); font-weight: bold;">180.000 Robux</td><td style="text-align: center; font-weight: bold;">3</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Ordinul Kiwi / RPMC</td><td>20.000</td><td>30.000</td><td>50.000</td><td>10.000</td><td style="color: var(--auriu); font-weight: bold;">110.000 Robux</td><td style="text-align: center; font-weight: bold;">4</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Comintern</td><td>18.000</td><td>12.000</td><td>25.000</td><td>5.000</td><td style="color: var(--auriu); font-weight: bold;">60.000 Robux</td><td style="text-align: center; font-weight: bold;">5</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">GHG / Austria</td><td>23.000</td><td>12.000</td><td>25.000</td><td>—</td><td style="color: var(--auriu); font-weight: bold;">50.000 Robux</td><td style="text-align: center; font-weight: bold;">6</td></tr>
+                        <tr><td style="color: var(--cyan); font-weight: bold;">Krimbox</td><td>1.000</td><td>200</td><td>300</td><td>—</td><td style="color: var(--auriu); font-weight: bold;">1.500 Robux</td><td style="text-align: center; font-weight: bold;">7</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECȚIUNEA 3: ISTORIC GENERAL (2021 - 2027) -->
+        <section id="istoric" class="sectiune">
+            <h2 class="titlu-sectiune"><span class="bloc-icon"></span> Arhiva Istorică // Sinteză Generală (2021 - 2027)</h2>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="border: 2px solid var(--cyan); border-left: 6px solid var(--auriu); background: var(--obsidian); padding: 14px 18px;">
+                    <div style="color: var(--auriu); font-weight: bold; margin-bottom: 4px;">[2021] Fondarea &amp; Inițierea</div>
+                    <p style="font-size: 0.88rem;">Se formează <strong>Consiliul Expo-Intercom</strong> (GDP: 1.000 Robux). Ștefan Alexandru (Kaiser Caesar) intră în partidul din Pitești și pune bazele poliției secrete.</p>
+                </div>
+                <div style="border: 2px solid var(--cyan); border-left: 6px solid var(--auriu); background: var(--obsidian); padding: 14px 18px;">
+                    <div style="color: var(--auriu); font-weight: bold; margin-bottom: 4px;">[2022] Ascensiunea, Reformele &amp; Primele Războaie</div>
+                    <p style="font-size: 0.88rem;">Reformarea Cominternului, formarea structurii integrate cu <strong>SIGEX</strong>, apariția Depozitului Central. Încep Primul și Al Doilea Război Regional; se desprinde facțiunea <strong>Șoimii Negri</strong>.</p>
+                </div>
+                <div style="border: 2px solid var(--cyan); border-left: 6px solid var(--auriu); background: var(--obsidian); padding: 14px 18px;">
+                    <div style="color: var(--auriu); font-weight: bold; margin-bottom: 4px;">[2023] Consolidare &amp; Resurse</div>
+                    <p style="font-size: 0.88rem;">Hibridizare autoritar-democratică sub coordonarea lui <strong>Darius</strong>. Redeschiderea minelor urcă GDP-ul la 10.000 Robux, în paralel cu avansul tehnologic și escaladarea războiului.</p>
+                </div>
+                <div style="border: 2px solid var(--rosu-imperial); border-left: 6px solid var(--rosu-imperial); background: var(--obsidian); padding: 14px 18px;">
+                    <div style="color: var(--rosu-imperial); font-weight: bold; margin-bottom: 4px;">[2024] Anul Critic: Apogeul Conflictului &amp; Cruciada în Nether</div>
+                    <p style="font-size: 0.88rem;">Cel mai intens an al Celui de-al Doilea Război Regional (920–950 pierderi). Are loc <strong>Cruciada în Nether (Minecraft)</strong> împotriva pillagerilor și a lui <strong>Malgosha</strong>. Se înființează Trezoreria și Agenția Spațială.</p>
+                </div>
+                <div style="border: 2px solid var(--cyan); border-left: 6px solid var(--auriu); background: var(--obsidian); padding: 14px 18px;">
+                    <div style="color: var(--auriu); font-weight: bold; margin-bottom: 4px;">[2025] Unificare Economică &amp; Apărare</div>
+                    <p style="font-size: 0.88rem;"><strong>Robux</strong> devine monedă oficială unificată (GDP: 300.000 Robux). Pierderile scad drastic (19); se formează forțele defensive <strong>Apărătorii Expo-Intercom</strong>.</p>
+                </div>
+                <div style="border: 2px solid var(--cyan); border-left: 6px solid var(--auriu); background: var(--obsidian); padding: 14px 18px;">
+                    <div style="color: var(--auriu); font-weight: bold; margin-bottom: 4px;">[2026] Ecosistem Interconectat &amp; EMP</div>
+                    <p style="font-size: 0.88rem;">Se fondează <strong>Intercom Intel</strong>. Interconectare totală AI, Minecraft, Roblox și hub educațional Lua/C++ (GDP: 2.000.000 Robux). Implementarea protocoalelor de protecție EMP.</p>
+                </div>
+                <div style="border: 2px solid var(--cyan); border-left: 6px solid var(--verde-neon); background: var(--obsidian); padding: 14px 18px;">
+                    <div style="color: var(--verde-neon); font-weight: bold; margin-bottom: 4px;">[2027] Maturitate Strategică</div>
+                    <p style="font-size: 0.88rem;">Alegeri autoritar-electorale, reorganizarea Comandamentului Expo-Intercom, armată automatizată strategic și GDP estimat la <strong>6.000.000 Robux</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECȚIUNEA 4: RĂZBOAIELE MCC & FFC -->
+        <section id="razboaie" class="sectiune">
+            <h2 class="titlu-sectiune"><span class="bloc-icon"></span> Arhiva Militară // Războaiele MCC &amp; FFC</h2>
+            <div class="tabel-wrap" style="border-color: var(--rosu-imperial);">
+                <table>
+                    <thead>
+                        <tr style="background: rgba(255, 42, 75, 0.14);">
+                            <th>Sezon / Campanie</th>
+                            <th style="color: var(--cyan);">Conflict / Nume</th>
+                            <th>Tabere Implicate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">MCC Sezonul 1</td><td>—</td><td>Purple ⚔️ Cominternul, GHG</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">MCC Sezonul 1</td><td>—</td><td>Sindicatul Mayhem ⚔️ GHG</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">MCC Sezonul 2 P1</td><td>—</td><td>GHG ⚔️ Cominternul</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">MCC Sezonul 2 P1</td><td>—</td><td>Insurgența Haosului ⚔️ Alex465</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">MCC Sezonul 2 P2</td><td>—</td><td>GHG ⚔️ Dictatorii / Cominternul</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">MCC Sezonul 2 P2.5</td><td>—</td><td>GHG, Purple ⚔️ Cominternul, Doggy Hunters</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">MCC Sezonul 3</td><td>—</td><td>Purple, GHG, Duality ⚔️ Cominternul</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">FFC Sezonul 1</td><td style="color: var(--cyan); font-weight: bold;">Războiul Mâinii Stângi</td><td>Purple, GHG ⚔️ Cominternul</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">FFC Sezonul 1</td><td style="color: var(--cyan); font-weight: bold;">Războiul de Independență al Transilvaniei</td><td>Transilvania, Cominternul ⚔️ Austria</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">FFC Sezonul 1</td><td style="color: var(--cyan); font-weight: bold;">Cruciada Transilvano-Austriacă</td><td>Cominternul, Purple, Transilvania ⚔️ Austria</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">FFC Sezonul 2</td><td style="color: var(--cyan); font-weight: bold;">Războiul Vânătorilor de Păsări</td><td>Cominternul, Supremo, România ⚔️ Black Hawks</td></tr>
+                        <tr><td style="color: var(--auriu); font-weight: bold;">FFC Sezonul 2</td><td style="color: var(--cyan); font-weight: bold;">Războiul Peștilor</td><td>Cominternul, Supremo, România ⚔️ GHG</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+		<!-- SECȚIUNEA 5: LIDERI & CONDUCĂTORI -->
+        <section id="lideri" class="sectiune">
+            <h2 class="titlu-sectiune"><span class="bloc-icon"></span> Arhiva Personalităților // Lideri &amp; Conducători</h2>
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="color: var(--cyan);">Nume / Titlu</th>
+                            <th>Facțiune / Structură</th>
+                            <th>Rol &amp; Note din Arhivă</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">Ștefan Alexandru / Kaiser Caesar</td>
+                            <td style="color: var(--cyan);">Comunitatea Expo-Intercom Popularis &amp; Imperium</td>
+                            <td>Conducător central (Kaiser); 15 bătălii câștigate, 7 pierdute; coordonează Comandamentul Strategic, serviciile ARX-9 și ARX-10 și războaiele regionale.</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">JustSomeoneYes</td>
+                            <td style="color: var(--cyan);">Structuri Militare / Alianță</td>
+                            <td>20 bătălii câștigate, 5 pierdute, 2 războaie regionale, 2 operațiuni; strateg modern.</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">Rime</td>
+                            <td style="color: var(--cyan);">RPMC (Ordinul / Overlord)</td>
+                            <td>Dictator absolut al RPMC; 8 bătălii câștigate, 2 pierdute; axat pe mercenariat, spionaj și strategie economică.</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">Keppy Deppy</td>
+                            <td style="color: var(--cyan);">Structuri Informative / Militare</td>
+                            <td>10 bătălii câștigate, 8 pierdute, 2 războaie regionale; considerat spion și informator eficient.</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">Darius</td>
+                            <td style="color: var(--cyan);">Expo-Intercom / Agenția Spațială</td>
+                            <td>Preia funcții-cheie în 2023; responsabil de proiectul Agenției Spațiale (2023–2024).</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">Comandantul Suprem Tengolist</td>
+                            <td style="color: var(--rosu-imperial);">Șoimii Negri</td>
+                            <td>Lider paramilitar al facțiunii Șoimii Negri; doctrină tengolistă neo-fascistă.</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">Iulian</td>
+                            <td style="color: var(--rosu-imperial);">Iulianiștii</td>
+                            <td>Actor ostil menționat în criza iulianistă; a exploatat demobilizarea inițială a Gărzii Comunitare.</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">Alex465</td>
+                            <td style="color: var(--cyan);">MCC Sezonul 2 Partea 1</td>
+                            <td>Tabără implicată în conflictul împotriva Insurgenței Haosului.</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--auriu); font-weight: bold;">Malgosha</td>
+                            <td style="color: var(--rosu-imperial);">Nether (Minecraft)</td>
+                            <td>Țintă neutralizată în timpul Cruciadei în Nether (2024), alături de pillageri.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECȚIUNEA 6: TEREN // UNIVERSUL & HARTA MINECRAFT -->
+        <section id="teren" class="sectiune">
+            <h2 class="titlu-sectiune"><span class="bloc-icon"></span> Geografie Digitală // Harta Universului Minecraft</h2>
+
+            <div style="border: 2px solid var(--cyan); border-left: 6px solid var(--auriu); background: var(--obsidian); padding: 16px 20px; margin-bottom: 24px;">
+                <h3 style="color: var(--auriu); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-size: 1rem;">[■] Prezentarea Universului Voxel Expo-Intercom</h3>
+                <p style="font-size: 0.9rem;">
+                    Universul Minecraft este conceput ca o fortăreață cyber-imperială construită din obsidian, piatră neagră, sticlă ranforsată și rețele Redstone interconectate. Relieful combină un <strong>platou central fortificat</strong> (Pitești-Prime / Cetatea Centrală) cu inele funcționale legate prin tuneluri subterane, protejate la exterior de <strong>Frontiera Digitală</strong> și conectate în subsol cu <strong>Sectorul Minier</strong> și <strong>Portalul Nether</strong>.
+                </p>
+            </div>
+
+            <h3 style="color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-size: 1rem;">[■] Harta Strategică (Vedere Schematică)</h3>
+            <div style="border: 2px solid var(--auriu); background: rgba(10, 14, 24, 0.95); padding: 18px; margin-bottom: 24px; overflow-x: auto;">
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 12px; text-align: center; font-size: 0.8rem;">
+                    <div style="border: 2px solid var(--rosu-imperial); background: rgba(255, 42, 75, 0.12); padding: 14px 10px;">
+                        <div style="color: var(--rosu-imperial); font-weight: bold;">[N-V] Frontiera Digitală</div>
+                        <div style="color: var(--text-secundar); margin-top: 4px;">Turnuri &amp; capcane Redstone</div>
+                    </div>
+                    <div style="border: 2px solid var(--rosu-imperial); background: rgba(255, 42, 75, 0.18); padding: 14px 10px;">
+                        <div style="color: var(--rosu-imperial); font-weight: bold;">[NORD] Zona Militară</div>
+                        <div style="color: var(--text-secundar); margin-top: 4px;">Baze de drone &amp; poligoane</div>
+                    </div>
+                    <div style="border: 2px solid var(--cyan); background: rgba(0, 240, 255, 0.10); padding: 14px 10px;">
+                        <div style="color: var(--cyan); font-weight: bold;">[N-E] Sectorul Tehnologic</div>
+                        <div style="color: var(--text-secundar); margin-top: 4px;">Laboratoare AI &amp; servere</div>
+                    </div>
+                    <div style="border: 2px solid var(--auriu); background: rgba(255, 204, 0, 0.08); padding: 14px 10px;">
+                        <div style="color: var(--auriu); font-weight: bold;">[VEST] Zona Media</div>
+                        <div style="color: var(--text-secundar); margin-top: 4px;">Studiouri streaming &amp; info</div>
+                    </div>
+                    <div style="border: 3px solid var(--auriu); background: rgba(255, 204, 0, 0.18); padding: 18px 10px; box-shadow: inset 0 0 12px rgba(255, 204, 0, 0.25);">
+                        <div style="color: var(--auriu); font-weight: bold; font-size: 0.9rem;">★ Cetatea Centrală ★</div>
+                        <div style="color: #fff; margin-top: 4px;">Centru AI, arhive &amp; Pitești-Prime</div>
+                    </div>
+                    <div style="border: 2px solid var(--verde-neon); background: rgba(0, 255, 136, 0.08); padding: 14px 10px;">
+                        <div style="color: var(--verde-neon); font-weight: bold;">[EST] Cartierele Civile</div>
+                        <div style="color: var(--text-secundar); margin-top: 4px;">Case, ferme &amp; centre medicale</div>
+                    </div>
+                    <div style="border: 2px solid var(--cyan); background: rgba(0, 240, 255, 0.10); padding: 14px 10px;">
+                        <div style="color: var(--cyan); font-weight: bold;">[S-V] Depozite &amp; Mine</div>
+                        <div style="color: var(--text-secundar); margin-top: 4px;">Diamante, Robux &amp; rezerve Faraday</div>
+                    </div>
+                    <div style="border: 2px solid #b84dff; background: rgba(184, 77, 255, 0.15); padding: 14px 10px;">
+                        <div style="color: #d58aff; font-weight: bold;">[SUBSOL / SUD] Portalul Nether</div>
+                        <div style="color: var(--text-secundar); margin-top: 4px;">Frontul Cruciadei 2024</div>
+                    </div>
+                    <div style="border: 2px solid var(--verde-neon); background: rgba(0, 255, 136, 0.08); padding: 14px 10px;">
+                        <div style="color: var(--verde-neon); font-weight: bold;">[S-E] Rețeaua de Transport</div>
+                        <div style="color: var(--text-secundar); margin-top: 4px;">Planoare &amp; drumuri subterane</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 24px 16px; border-top: 2px solid var(--cyan); margin-top: 40px; background: rgba(10, 14, 24, 0.92); font-size: 0.85rem; color: var(--text-secundar); letter-spacing: 1px;">
+        <span style="color: var(--auriu); font-weight: bold;">COMUNITATEA EXPO-INTERCOM</span> // ARHIVA TV IMPERIALĂ CYBER-VOXEL &copy; 2021–2027
+    </footer>
+
+    <!-- SCRIPT FILTRARE ARHIVĂ TV -->
+    <script>
+        function filtreazaVideo(categorie, butonApasat) {
+            const carduri = document.querySelectorAll('#lista-video .card-video');
+            const butoane = document.querySelectorAll('.btn-filtru');
+
+            butoane.forEach(btn => btn.classList.remove('activ'));
+            butonApasat.classList.add('activ');
+
+            carduri.forEach(card => {
+                if (categorie === 'toate' || card.dataset.categorie === categorie) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
